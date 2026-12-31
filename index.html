@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Thi HSG Cấp Tỉnh Tiếng Anh 9 – Đề Số 45</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --correct: #16a34a;
+    --correct-bg: #dcfce7;
+    --wrong: #dc2626;
+    --wrong-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .timer-box {
+    background: #ffffff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.15rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+  }
+  .timer-box.warning {
+    background: #fee2e2;
+    color: #b91c1c;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  .container {
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .section-title {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+  .part-title {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary-light);
+    padding: 8px 12px;
+    margin: 20px 0 12px;
+    font-weight: 700;
+    color: #1e40af;
+    border-radius: 0 6px 6px 0;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  label.field-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  input[type="text"], textarea, select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  }
+  .inline-input {
+    display: inline-block !important;
+    width: 170px !important;
+    padding: 4px 8px !important;
+    margin: 2px 4px;
+  }
+  .audio-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  audio {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .q-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .q-item.correct-box {
+    background: var(--correct-bg);
+    border: 1px solid #86efac;
+  }
+  .q-item.wrong-box {
+    background: var(--wrong-bg);
+    border: 1px solid #fca5a5;
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 6px;
+  }
+  .options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .passage {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0 18px;
+    font-size: 0.96rem;
+    text-align: justify;
+  }
+  .col-match-table {
+    width: 100%;
+    max-width: 480px;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+  }
+  .col-match-table th, .col-match-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    text-align: left;
+  }
+  .col-match-table th {
+    background: #eff6ff;
+  }
+  .explain {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-left: 3px solid #0284c7;
+    font-size: 0.88rem;
+    color: #0f172a;
+    border-radius: 0 4px 4px 0;
+  }
+  .explain.show { display: block; }
+  .btn-submit {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 24px auto;
+    padding: 14px 28px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: #1e40af; }
+  .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn-start {
+    padding: 12px 24px;
+    background: var(--correct);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  .score-summary {
+    display: none;
+    background: #eff6ff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .score-summary.show { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .score-cell {
+    background: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #bfdbfe;
+  }
+  .score-cell .num {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .score-cell .lbl {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .hidden { display: none; }
+  .word-counter {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 4px;
+    text-align: right;
+  }
+  .status-msg {
+    text-align: center;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>ĐỀ THI HSG CẤP TỈNH TIẾNG ANH 9 – ĐỀ SỐ 45 (150 PHÚT)</h1>
+  <div id="timer" class="timer-box">150:00</div>
+</div>
+
+<div class="container">
+  <!-- Start Screen -->
+  <div id="startCard" class="card">
+    <h2 class="section-title">Thông tin thí sinh</h2>
+    <p style="margin-top:0;color:var(--muted);">
+      Tổng điểm: <strong>20.0 điểm</strong> (Listening: 5.0 · Grammar & Lexis: 5.0 · Reading: 6.0 · Writing: 4.0).<br>
+      Thời gian làm bài: <strong>150 phút</strong>. Hệ thống tự động chấm điểm, giải thích đáp án và gửi kết quả về Google Sheets của giáo viên.
+    </p>
+    <div class="info-grid">
+      <div>
+        <label class="field-label" for="studentName">Họ và tên học sinh *</label>
+        <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn A">
+      </div>
+      <div>
+        <label class="field-label" for="studentClass">Lớp / Trường *</label>
+        <input type="text" id="studentClass" placeholder="Ví dụ: 9A – THCS...">
+      </div>
+    </div>
+    <button class="btn-start" onclick="startExam()">Bắt đầu làm bài (150 phút)</button>
+  </div>
+
+  <!-- Score Summary (Hidden until submitted) -->
+  <div id="scoreSummary" class="score-summary">
+    <h2 style="margin-top:0;color:var(--primary);text-align:center;">KẾT QUẢ BÀI LÀM</h2>
+    <div id="studentInfoDisplay" style="text-align:center;font-weight:600;margin-bottom:10px;"></div>
+    <div class="score-grid">
+      <div class="score-cell"><div class="num" id="sListen">0.00</div><div class="lbl">Listening (/5.0)</div></div>
+      <div class="score-cell"><div class="num" id="sGrammar">0.00</div><div class="lbl">Grammar & Lexis (/5.0)</div></div>
+      <div class="score-cell"><div class="num" id="sReading">0.00</div><div class="lbl">Reading (/6.0)</div></div>
+      <div class="score-cell"><div class="num" id="sWrite12">0.00</div><div class="lbl">Writing P1+P2 (/2.0)</div></div>
+      <div class="score-cell"><div class="num" id="sEssay">0.00</div><div class="lbl">Essay P3 (/2.0)</div></div>
+      <div class="score-cell" style="background:#dbeafe;border-color:#1e3a8a;">
+        <div class="num" id="sTotal" style="font-size:1.65rem;">0.00</div>
+        <div class="lbl" style="font-weight:700;color:#1e3a8a;">TỔNG ĐIỂM (/20.0)</div>
+      </div>
+    </div>
+    <div id="essayFeedback" style="background:#fff;padding:12px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.9rem;"></div>
+    <div id="sheetStatus" class="status-msg"></div>
+  </div>
+
+  <!-- Exam Form -->
+  <form id="examForm" class="hidden" onsubmit="event.preventDefault(); submitExam(false);">
+    
+    <!-- I. LISTENING -->
+    <div class="card">
+      <h2 class="section-title">I. LISTENING (5.0 points)</h2>
+      <p style="font-size:0.9rem;color:var(--muted);">Bài nghe gồm 3 phần, mỗi phần được nghe hai lần. (0.2 điểm / câu)</p>
+
+      <div class="part-title">Part 1. Listen to an interview with Dr Helen Marsh and decide whether these statements are True (T) or False (F).</div>
+      <div class="audio-box">
+        <strong>Audio Part 1 (part1.mp3):</strong>
+        <audio controls preload="metadata"><source src="part1.mp3" type="audio/mpeg">Trình duyệt không hỗ trợ phát audio.</audio>
+      </div>
+      <div id="listening-p1"></div>
+
+      <div class="part-title">Part 2. Listen to a lecture about life in the deep ocean. Complete the sentences with NO MORE THAN TWO WORDS taken from the recording.</div>
+      <div class="audio-box">
+        <strong>Audio Part 2 (part2.mp3):</strong>
+        <audio controls preload="metadata"><source src="part2.mp3" type="audio/mpeg">Trình duyệt không hỗ trợ phát audio.</audio>
+      </div>
+      <div id="listening-p2"></div>
+
+      <div class="part-title">Part 3. Listen to a discussion between Marcus Reed and Priya Nair, and choose A, B, C or D.</div>
+      <div class="audio-box">
+        <strong>Audio Part 3 (part3.mp3):</strong>
+        <audio controls preload="metadata"><source src="part3.mp3" type="audio/mpeg">Trình duyệt không hỗ trợ phát audio.</audio>
+      </div>
+      <div id="listening-p3"></div>
+    </div>
+
+    <!-- II. GRAMMAR AND LEXICAL ITEMS -->
+    <div class="card">
+      <h2 class="section-title">II. GRAMMAR AND LEXICAL ITEMS (5.0 points)</h2>
+      <p style="font-size:0.9rem;color:var(--muted);">(0.2 điểm / câu)</p>
+
+      <div class="part-title">Part 1. Choose the correct word or phrase (A, B, C or D).</div>
+      <div id="grammar-p1"></div>
+
+      <div class="part-title">Part 2. Word Formation – A Vanishing Darkness</div>
+      <div class="passage">
+        To our great-grandparents, the idea that a child might grow up without ever seeing the Milky Way would have been almost
+        <strong>(16. COMPREHEND)</strong> <input type="text" class="inline-input" id="g16" placeholder="Câu 16">.
+        Yet artificial light has spread across the globe on an
+        <strong>(17. PRECEDE)</strong> <input type="text" class="inline-input" id="g17" placeholder="Câu 17"> scale.
+        Because the night sky has brightened so
+        <strong>(18. PERCEIVE)</strong> <input type="text" class="inline-input" id="g18" placeholder="Câu 18">,
+        few people have noticed what has been taken from them. Astronomers are not the only ones to suffer. For migrating birds and hatching turtles, natural darkness is
+        <strong>(19. REPLACE)</strong> <input type="text" class="inline-input" id="g19" placeholder="Câu 19">,
+        and campaigners now argue that local authorities should face far greater
+        <strong>(20. ACCOUNT)</strong> <input type="text" class="inline-input" id="g20" placeholder="Câu 20"> for the light they waste.
+      </div>
+      <div id="grammar-p2-feedback"></div>
+
+      <div class="part-title">Part 3. Match words in column A with column B, then complete the sentences using the correct form.</div>
+      <table class="col-match-table">
+        <tr><th>A</th><th>B</th></tr>
+        <tr><td>bite</td><td>someone’s thunder</td></tr>
+        <tr><td>split</td><td>the gun</td></tr>
+        <tr><td>toe</td><td>the bullet</td></tr>
+        <tr><td>jump</td><td>hairs</td></tr>
+        <tr><td>steal</td><td>the line</td></tr>
+      </table>
+      <div id="grammar-p3"></div>
+    </div>
+
+    <!-- III. READING -->
+    <div class="card">
+      <h2 class="section-title">III. READING (6.0 points)</h2>
+      <p style="font-size:0.9rem;color:var(--muted);">(0.15 điểm / câu)</p>
+
+      <div class="part-title">Part 1. Read the passage and choose A, B, C or D – THE MYTH OF MULTITASKING</div>
+      <div class="passage">
+        Many of us take pride in our ability to juggle several tasks at once. The evidence, however, suggests that this confidence is largely <strong>(1)</strong> ______. What feels like doing two things simultaneously is, in most cases, a rapid switching of attention, and each switch <strong>(2)</strong> ______ a price. The mind needs a moment to <strong>(3)</strong> ______ itself to the new task, and traces of the previous one linger, <strong>(4)</strong> ______ our performance.<br><br>
+        Curiously, those who multitask most are not necessarily the most <strong>(5)</strong> ______ at it. One frequently cited study found that heavy media multitaskers were more easily distracted by irrelevant information than their peers. It remains a <strong>(6)</strong> ______ point whether constant switching weakens concentration or whether people who are easily distracted are simply more <strong>(7)</strong> ______ to multitask. Either way, the findings should give us <strong>(8)</strong> ______ for thought. Silencing notifications may seem a trivial step, but it can <strong>(9)</strong> ______ dividends. In an age that prizes speed, undivided attention has become something of a rare <strong>(10)</strong> ______.
+      </div>
+      <div id="reading-p1"></div>
+
+      <div class="part-title">Part 2. Fill in each gap with ONE suitable word – Maps and the Truth</div>
+      <div class="passage">
+        No map can be entirely faithful to the world it represents. To flatten a sphere onto a sheet of paper is
+        <strong>(11)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r11" placeholder="Câu 11"> distort it,
+        and the only question is which distortion we are prepared to live
+        <strong>(12)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r12" placeholder="Câu 12">.
+        The projection devised by Mercator in 1569, for
+        <strong>(13)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r13" placeholder="Câu 13">,
+        preserves direction, which made it invaluable to sailors. It does so, however, at the
+        <strong>(14)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r14" placeholder="Câu 14"> of size:
+        Greenland appears roughly as large as Africa,
+        <strong>(15)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r15" placeholder="Câu 15">
+        in reality Africa is about fourteen times bigger.<br><br>
+        Nor are distortions confined to shapes. Every map-maker must decide what to include and what to leave
+        <strong>(16)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r16" placeholder="Câu 16">,
+        and such choices are seldom neutral. A road map ignores almost everything
+        <strong>(17)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r17" placeholder="Câu 17"> roads, and rightly so.
+        The danger arises only when we forget that a choice has been made at
+        <strong>(18)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r18" placeholder="Câu 18">.
+        Far from being a flaw, selectivity is
+        <strong>(19)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r19" placeholder="Câu 19"> makes a map useful in the first place;
+        a map showing every detail would be
+        <strong>(20)</strong> <input type="text" class="inline-input" style="width:120px!important" id="r20" placeholder="Câu 20"> less unwieldy than the territory itself.
+      </div>
+      <div id="reading-p2-feedback"></div>
+
+      <div class="part-title">Part 3. Reading – Imagining the City of Tomorrow</div>
+      <div class="passage">
+        <strong>A.</strong> At the dawn of the twentieth century, the industrial city was widely regarded as a failure that reform alone could not mend. Ebenezer Howard’s answer, set out in a slim book reissued in 1902 as <em>Garden Cities of To-morrow</em>, was to begin again on open land: self-contained towns of limited size, ringed by farmland, in which residents would collectively benefit from the rising value of the ground beneath them. Letchworth, founded in 1903, put the theory to the test, though its financial arrangements proved far harder to realise than its leafy streets. By the 1930s a rival vision had taken hold. The architect Le Corbusier proposed not to escape density but to stack it, housing people in tall towers set in parkland and separating pedestrians from fast-moving traffic. Where Howard had trusted in community, the modernists trusted in the machine and in the expert who understood it. Both, however, shared an assumption that now seems striking: that a good city could be designed complete, in advance, by someone who knew best.<br><br>
+        <strong>B.</strong> The 1960s pushed this confidence to its limit and, almost at once, began to mock it. In Japan, a group calling themselves the Metabolists imagined colossal frameworks into which dwelling capsules could be plugged and later replaced, like cells in a living body. In Britain, the collective Archigram drew cities that could get up on mechanical legs and walk. Few of these schemes were ever intended to be built in full. Meanwhile, a very different voice was being heard. Jane Jacobs, a writer with no formal training in planning, argued in 1961 that the untidy street, with its mix of shops, homes and passers-by, was not a problem to be solved but a delicate order that planners were busy destroying. Residents who had watched their neighbourhoods cleared for motorways needed little persuading. Within a decade, the question was no longer only what the future city should look like, but who had the right to decide.<br><br>
+        <strong>C.</strong> By the 1990s, the future had acquired two new adjectives: “sustainable” and “wired”. Following the Earth Summit of 1992, cities were recast as both the chief culprits of environmental damage and the most promising places to repair it. Compactness, once blamed for disease and misery, was rehabilitated as a means of cutting car journeys. At the same time, some commentators predicted that the internet would make cities redundant, since anyone could work from a mountain cabin. The opposite occurred: the industries most at home online clustered ever more tightly in a handful of urban centres. Digital technology did, though, encourage a fresh form of the old faith in expertise, the notion that enough sensors and data would allow a city to run itself. Critics have replied that an efficiently managed city is not necessarily a fair one.
+      </div>
+      <div class="passage" style="background:#fff;">
+        <strong>List of headings (Questions 21–23):</strong><br>
+        i. Technology and ecology reshape the argument<br>
+        ii. Blueprints for a fresh and orderly start<br>
+        iii. Why the countryside finally won<br>
+        iv. Bold fantasies meet a popular backlash<br>
+        v. The return of the walking city of the past<br><br>
+        <strong>List of time periods (Questions 24–30):</strong> A. 1900s &nbsp;|&nbsp; B. 1930s &nbsp;|&nbsp; C. 1960s &nbsp;|&nbsp; D. 1990s
+      </div>
+      <div id="reading-p3"></div>
+
+      <div class="part-title">Part 4. Read the passage and choose A, B, C or D – The Unreliable Archive</div>
+      <div class="passage">
+        We are inclined to picture memory as an archive: experiences are filed away and, unless the file is lost, retrieved intact. The metaphor is comforting and almost entirely wrong. Research over the past century indicates that remembering is less like playing back a recording than like restoring a damaged fresco, in which the restorer fills the gaps with what ought to have been there.<br><br>
+        The British psychologist Frederic Bartlett was among the first to show this. In work published in 1932, he asked English participants to read an unfamiliar Native American folk tale and later to reproduce it. Their versions grew shorter with time, but they did not merely shrink. Puzzling details were quietly dropped or converted into more familiar ones, so that canoes might become boats and supernatural events acquired ordinary explanations. Bartlett concluded that people do not store a story so much as an impression of it, which they later rebuild according to their expectations.<br><br>
+        Later experiments revealed how readily this rebuilding can be steered from outside. Elizabeth Loftus and John Palmer showed students films of car accidents and then asked how fast the cars had been going. Those who were asked about cars that had “smashed” into each other gave higher estimates than those whose question used the word “hit”. A week later, the former were also more likely to report having seen broken glass, although there had been none. A single verb had not simply coloured an answer; it appeared to have seeped into the memory itself.<br><br>
+        It would be tempting to conclude that confidence is at least a guide to accuracy. The relationship is more subtle. A witness’s certainty at the first, properly conducted identification can be informative. Certainty expressed months later, after repeated questioning and encouragement, is far less so, since each retelling offers a fresh opportunity for revision. By the time a case reaches court, a hesitant “I think it was him” may have hardened into unshakeable conviction.<br><br>
+        Why would evolution tolerate so leaky a system? One persuasive answer is that fidelity to the past was never the point. The same brain networks that reconstruct yesterday are active when we imagine tomorrow. A memory that can be taken apart and recombined allows us to rehearse events that have not yet happened and to prepare for them. A perfect recorder would be of limited use to a creature whose survival depends on anticipation.<br><br>
+        None of this means that memory is worthless or that every recollection is suspect. For the broad outlines of our lives it serves remarkably well. The lesson is rather one of humility. When two people quarrel over what was said at a family dinner, neither need be lying. Each is consulting a version that has been edited, without notice, by the very person who relies on it.
+      </div>
+      <div id="reading-p4"></div>
+    </div>
+
+    <!-- IV. WRITING -->
+    <div class="card">
+      <h2 class="section-title">IV. WRITING (4.0 points)</h2>
+
+      <div class="part-title">Part 1. Rewrite each sentence, beginning as given, so that its meaning stays the same. (0.2 pts/item)</div>
+      <div id="writing-p1"></div>
+
+      <div class="part-title">Part 2. Complete the second sentence using the word given in CAPITALS (3–6 words). (0.2 pts/item)</div>
+      <div id="writing-p2"></div>
+
+      <div class="part-title">Part 3. Essay (2.0 points) – 250–300 words</div>
+      <p style="font-weight:600;margin-bottom:8px;">
+        Some people argue that students who rely on artificial intelligence to do their thinking will gradually lose the ability to think for themselves. Others believe that AI, used wisely, can make students better thinkers.<br>
+        Discuss both views and give your own opinion. Support your answer with reasons and relevant examples from your own knowledge or experience.
+      </p>
+      <textarea id="essayInput" rows="12" placeholder="Write your essay here (about 250–300 words)..." oninput="updateWordCount()"></textarea>
+      <div class="word-counter">Số từ hiện tại: <strong id="wordCount">0</strong> từ (khuyến nghị: 250–300 từ)</div>
+      <div id="essayExplain" class="explain">
+        <strong>Tiêu chí chấm bài luận (2.0 điểm):</strong><br>
+        • Nội dung (0.6đ): Bàn đủ hai quan điểm, nêu ý kiến rõ, có lý lẽ và ví dụ.<br>
+        • Bố cục, liên kết (0.4đ): Mở – thân – kết hợp lý, chuyển ý mạch lạc.<br>
+        • Từ vựng (0.5đ): Đa dạng, chính xác, đúng văn phong học thuật.<br>
+        • Ngữ pháp (0.5đ): Cấu trúc phong phú, ít lỗi.<br>
+        <em>Lưu ý: Hệ thống tự động chấm ước lượng theo độ dài, cấu trúc đoạn, từ nối và từ vựng học thuật. Giáo viên có thể rà soát lại bài viết trong Google Sheets.</em>
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn" class="btn-submit">NỘP BÀI &amp; XEM ĐIỂM</button>
+  </form>
+</div>
+
+<script>
+// ================= CẤU HÌNH GOOGLE SHEETS =================
+// Dán URL Web App từ Google Apps Script vào giữa hai dấu ngoặc kép bên dưới:
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxsku4mFxpdn2Ll1skTpjXMBifv0PJGvt99h85rcZsJAlMFzdQgSTSdPPdh6hWujA-d/exec"; 
+
+// ================= DỮ LIỆU ĐỀ THI & ĐÁP ÁN =================
+const listenP1 = [
+  { id: 1, q: "1. Dr Marsh first became interested in solitude because she had always enjoyed being alone.", ans: "F", exp: "Dr Marsh nói 'Quite the opposite. I was the sort of person who filled every evening.' Bà bắt đầu quan tâm do một đợt công tác 3 tháng ở trạm hẻo lánh." },
+  { id: 2, q: "2. She regards loneliness and solitude as differing mainly in how long a person is alone.", ans: "F", exp: "Bà nói 'Length isn't really the issue.' Cô đơn (loneliness) là cảm giác đau khổ vì các mối quan hệ không như ý, còn solitude là trạng thái không tương tác." },
+  { id: 3, q: "3. The participants in the electric shock study had previously said they would pay to avoid the shock.", ans: "T", exp: "Trong bài nghe: 'Beforehand, they had tried the shock and said they would pay money not to experience it again.'" },
+  { id: 4, q: "4. Dr Marsh believes smartphones are the root cause of people’s discomfort with their own thoughts.", ans: "F", exp: "Bà nói từ nhiều thế kỷ trước các nhà văn đã phàn nàn việc con người không thể ngồi yên. Điện thoại chỉ tiếp tay ('feed the habit') chứ không tạo ra sự khó chịu đó ('didn't create the discomfort')." },
+  { id: 5, q: "5. Her research suggests that choosing to be alone affects how beneficial the experience is.", ans: "T", exp: "Bà khẳng định 'it matters whether you've chosen it' – cùng 1 giờ yên tĩnh sẽ thư giãn nếu bạn tự chọn, và mệt mỏi nếu bị ép buộc." },
+  { id: 6, q: "6. She advises beginners to start by spending a whole day by themselves.", ans: "F", exp: "Bà khuyên đừng bắt đầu bằng cả ngày ('Please don't begin there'), hãy bắt đầu với 15 phút ('Start with fifteen minutes')." },
+  { id: 7, q: "7. Teenagers in her study tended to report a better mood some time after being alone than during it.", ans: "T", exp: "Nhiều thanh thiếu niên thấy lúc ở một mình thì chán, nhưng khi kiểm tra lại sau đó trong ngày ('later that day'), tâm trạng của họ thường cải thiện." },
+  { id: 8, q: "8. Her publisher was initially confident that the subject would appeal to a wide readership.", ans: "F", exp: "Nhà xuất bản ban đầu nói thẳng rằng chẳng ai muốn bị thấy đang mua một cuốn sách về việc ở một mình ('sounded like a book nobody would want to be seen buying')." }
+];
+
+const listenP2 = [
+  { id: 9, pre: "9. The speaker says the deep sea was long imagined to be a kind of", post: ".", ans: ["wet desert"], exp: "Tapescript: '...imagined the deep ocean as a sort of wet desert...'" },
+  { id: 10, pre: "10. Most of the food reaching the seabed arrives in the form of so-called", post: ".", ans: ["marine snow"], exp: "Tapescript: '...which scientists call marine snow.'" },
+  { id: 11, pre: "11. The speaker compares a hydrothermal vent to an", post: "in a desert.", ans: ["oasis"], exp: "Tapescript: 'The best comparison I can offer is an oasis in a desert.'" },
+  { id: 12, pre: "12. Vent bacteria obtain their energy through a process called", post: ".", ans: ["chemosynthesis"], exp: "Tapescript: 'The process is called chemosynthesis.'" },
+  { id: 13, pre: "13. Some deep-sea fish produce red light, which works like a private", post: ".", ans: ["torch beam"], exp: "Tapescript: 'It works rather like a private torch beam...'" },
+  { id: 14, pre: "14. A polymetallic nodule may need millions of years to grow around a tiny object such as a", post: ".", ans: ["shark's tooth", "shark’s tooth"], exp: "Tapescript: 'Each began as something tiny, a shark's tooth, say...'" },
+  { id: 15, pre: "15. The nodules are sought mainly because they are used in making", post: ".", ans: ["batteries"], exp: "Tapescript: '...nickel, cobalt and manganese used in making batteries.'" },
+  { id: 16, pre: "16. Tracks left by a mining experiment were still visible after more than", post: ".", ans: ["forty years", "40 years"], exp: "Tapescript: '...still plainly visible after more than forty years.'" },
+  { id: 17, pre: "17. The speaker is particularly worried that clouds of", post: "could smother filter-feeding animals.", ans: ["sediment"], exp: "Tapescript: 'It is the clouds of sediment thrown up by the machines...'" },
+  { id: 18, pre: "18. According to the speaker, what policymakers lack most is reliable", post: ".", ans: ["baseline data"], exp: "Tapescript: 'It is that they lack reliable baseline data.'" }
+];
+
+const listenP3 = [
+  { id: 19, q: "19. What does Priya say first attracted her to urban planning?", opts: { A: "a university course she took by chance", B: "the frustration of her own daily journey", C: "her parents’ work in local government", D: "a book about historic cities" }, ans: "B", exp: "Priya nói: 'What changed things was my commute: two buses and a dual carriageway with no crossing. I was so fed up...'" },
+  { id: 20, q: "20. Marcus thinks the idea of the “15-minute city” is", opts: { A: "original but impractical.", B: "an old idea under a new name.", C: "suitable only for wealthy areas.", D: "widely understood by the public." }, ans: "B", exp: "Marcus nói: 'most towns built before the car worked exactly like that. We've given it a fresh label...'" },
+  { id: 21, q: "21. What surprised Priya about the pilot scheme?", opts: { A: "how quickly traffic disappeared", B: "that shop owners supported it from the start", C: "that the strongest objections came from people it was meant to help", D: "how little it cost the council" }, ans: "C", exp: "Bà bất ngờ vì sự phản đối gay gắt nhất đến từ người chăm sóc và người khuyết tật – những người họ nghĩ sẽ được hưởng lợi." },
+  { id: 22, q: "22. What is Marcus’s view of public consultation meetings?", opts: { A: "They tend to hear from an unrepresentative group.", B: "They should be abolished.", C: "They are usually held too late to matter.", D: "They give planners most of their best ideas." }, ans: "A", exp: "Ông cho rằng các buổi họp buổi tối chỉ thu hút những người có thời gian và quan điểm mạnh (thường là chủ nhà lớn tuổi), không đại diện hết cho khu dân cư." },
+  { id: 23, q: "23. When discussing house prices, Priya argues that", opts: { A: "improvements should be delayed until prices fall.", B: "better streets have no effect on rents.", C: "improvements need to be accompanied by protection for tenants.", D: "the market will correct itself." }, ans: "C", exp: "Priya nói cần có các biện pháp như giới hạn tăng giá thuê đột ngột và nhà ở giá phải chăng đi kèm với việc cải tạo." },
+  { id: 24, q: "24. Marcus mentions the planting of trees in order to show that", opts: { A: "cheap measures are always the most popular.", B: "benefits may arrive long after political terms end.", C: "councils ignore environmental advice.", D: "climate targets are unrealistic." }, ans: "B", exp: "Cây phải mất ~20 năm mới tỏa bóng mát; ủy viên hội đồng chi tiền có thể đã nghỉ nhiệm kỳ trước khi ai đó kịp cảm ơn." },
+  { id: 25, q: "25. On what do the two speakers ultimately agree?", opts: { A: "Cars should be banned from city centres.", B: "National government should take over planning.", C: "Data is more reliable than residents’ opinions.", D: "Changes should be tested and be open to revision." }, ans: "D", exp: "Cả hai đồng ý nên thử nghiệm dưới dạng tạm thời trước ('temporary form first') và sẵn sàng thay đổi nếu không hiệu quả." }
+];
+
+const grammarP1 = [
+  { id: 1, q: "1. Not until the audit was published ______ the scale of the fraud.", opts: { A: "did anyone grasp", B: "anyone grasped", C: "had anyone been grasped", D: "anyone did grasp" }, ans: "A", exp: "Cấu trúc đảo ngữ với 'Not until + mệnh đề': đảo trợ động từ lên trước chủ ngữ ở mệnh đề chính ('did anyone grasp')." },
+  { id: 2, q: "2. The committee recommended that the chairman ______ from office pending the inquiry.", opts: { A: "will suspend", B: "be suspended", C: "is being suspended", D: "would have suspended" }, ans: "B", exp: "Thức giả định (Subjunctive) sau 'recommended that': S + (should) + V-nguyên thể; dạng bị động là 'be suspended'." },
+  { id: 3, q: "3. ______ for the prompt action of a passer-by, the child might well have drowned.", opts: { A: "If it hadn’t", B: "Were it not", C: "Had it not been", D: "Unless it were" }, ans: "C", exp: "Đảo ngữ câu điều kiện loại 3 với 'Had it not been for + N' (= If it had not been for...)." },
+  { id: 4, q: "4. My brother has an unfortunate ______ for saying the wrong thing at the worst possible moment.", opts: { A: "talent", B: "skill", C: "ability", D: "knack" }, ans: "D", exp: "'have a knack for doing sth': có tật/có năng khiếu đặc biệt về việc làm gì (dùng được cả nghĩa tích cực lẫn tiêu cực)." },
+  { id: 5, q: "5. The newly released documents ______ serious doubt on the official account.", opts: { A: "cast", B: "put down", C: "set", D: "lay" }, ans: "A", exp: "Collocation: 'cast doubt on sth' (gieo rắc sự nghi ngờ lên điều gì)." },
+  { id: 6, q: "6. The director was ______ to admit that the project had been flawed from the outset.", opts: { A: "loathing", B: "loath", C: "averse", D: "opposed" }, ans: "B", exp: "'be loath to do sth': miễn cưỡng, không muốn làm gì." },
+  { id: 7, q: "7. Although they are twins, the two girls are as different as ______.", opts: { A: "salt and pepper", B: "bread and butter", C: "chalk and cheese", D: "part and parcel" }, ans: "C", exp: "Thành ngữ 'as different as chalk and cheese': hoàn toàn khác nhau." },
+  { id: 8, q: "8. ______ as it may seem, the simplest explanation turned out to be the correct one.", opts: { A: "However improbable", B: "Despite improbable", C: "Although improbably", D: "Improbable" }, ans: "A", exp: "Đáp án đúng theo hướng dẫn chấm: 'However improbable'. (Lưu ý: cấu trúc 'Improbable as it may seem' cũng thường gặp, nhưng đề này chấm theo đáp án A)." },
+  { id: 9, q: "9. The company’s share price has taken a ______ since the scandal broke.", opts: { A: "nosedive", B: "downfall", C: "descent", D: "decrease" }, ans: "A", exp: "Collocation: 'take a nosedive' (lao dốc mạnh, giảm đột ngột)." },
+  { id: 10, q: "10. His reply was so full of ______ that nobody could work out where he actually stood.", opts: { A: "candour", B: "equivocation", C: "eloquence", D: "conviction" }, ans: "B", exp: "'equivocation': sự nói nước đôi, mập mờ, lảng tránh. (candour: sự thẳng thắn; eloquence: sự hùng biện; conviction: niềm tin chắc chắn)." },
+  { id: 11, q: "11. I’d sooner you ______ this to anyone for the time being.", opts: { A: "don’t mention", B: "won’t mention", C: "didn’t mention", D: "not to mention" }, ans: "C", exp: "Cấu trúc 'would sooner + S + V-ed (quá khứ đơn)' khi diễn tả mong muốn ở hiện tại/tương lai." },
+  { id: 12, q: "12. The council has been accused of riding ______ over the concerns of local residents.", opts: { A: "highhanded", B: "heavy-footed", C: "rough-edged", D: "roughshod" }, ans: "D", exp: "Thành ngữ 'ride roughshod over sb/sth': chà đạp, bất chấp ý kiến/cảm xúc của người khác." },
+  { id: 13, q: "13. No sooner ______ on the contract than the buyers began to have misgivings.", opts: { A: "the ink had dried", B: "had the ink dried", C: "did the ink dry", D: "has the ink dried" }, ans: "B", exp: "Cấu trúc đảo ngữ 'No sooner + had + S + V3/ed + than + S + V2/ed'." },
+  { id: 14, q: "14. Far from ______ the crisis, the new measures only served to exacerbate it.", opts: { A: "alleviate", B: "elevating", C: "alleviating", D: "allocating" }, ans: "C", exp: "'Far from + V-ing' (khác xa với việc...). 'alleviate' = làm giảm nhẹ (khủng hoảng)." },
+  { id: 15, q: "15. These results fly in the ______ of everything researchers have assumed for decades.", opts: { A: "front", B: "face", C: "sight", D: "eye" }, ans: "B", exp: "Thành ngữ 'fly in the face of sth': hoàn toàn trái ngược, đi ngược lại với điều gì." }
+];
+
+const grammarP2Ans = {
+  16: { ans: ["incomprehensible"], exp: "Cần tính từ mang nghĩa phủ định 'không thể hiểu nổi' đứng sau 'almost'." },
+  17: { ans: ["unprecedented"], exp: "Cần tính từ 'unprecedented' (chưa từng có tiền lệ) bổ nghĩa cho 'scale'." },
+  18: { ans: ["imperceptibly"], exp: "Cần trạng từ bổ nghĩa cho động từ 'brightened': 'imperceptibly' (một cách không thể nhận ra/quá chậm)." },
+  19: { ans: ["irreplaceable"], exp: "Cần tính từ mang nghĩa 'không thể thay thế được'." },
+  20: { ans: ["accountability"], exp: "Cần danh từ sau tính từ 'greater': 'accountability' (trách nhiệm giải trình)." }
+};
+
+const grammarP3 = [
+  { id: 21, pre: "21. Whether we call it a fee or a charge is surely", post: "; either way we have to pay.", ans: ["splitting hairs"], exp: "'split hairs': soi mói, bắt bẻ tiểu tiết vụn vặt." },
+  { id: 22, pre: "22. Members who refuse to", post: "on this issue may be expelled from the party.", ans: ["toe the line"], exp: "'toe the line': tuân theo quy định/kỷ luật của tổ chức." },
+  { id: 23, pre: "23. The newspaper rather", post: "by announcing the winner before the votes had been counted.", ans: ["jumped the gun"], exp: "'jump the gun': cầm đèn chạy trước ô tô, hành động quá sớm." },
+  { id: 24, pre: "24. I’ve been putting off the operation for months, but I’ll just have to", post: ".", ans: ["bite the bullet"], exp: "'bite the bullet': cắn răng chịu đựng, dũng cảm đối mặt việc khó khăn." },
+  { id: 25, pre: "25. I was about to announce my engagement when my sister", post: "with news of her own.", ans: ["stole my thunder"], exp: "'steal someone's thunder': cướp mất sự chú ý/ánh hào quang của ai." }
+];
+
+const readingP1 = [
+  { id: 1, opts: { A: "mislaid", B: "displaced", C: "misplaced", D: "mistaken for" }, ans: "C", exp: "'misplaced confidence': sự tự tin đặt nhầm chỗ." },
+  { id: 2, opts: { A: "claims", B: "exacts", C: "charges", D: "demands of" }, ans: "B", exp: "Collocation: 'exact a price' (đòi hỏi phải trả giá)." },
+  { id: 3, opts: { A: "install", B: "conform", C: "establish", D: "orient" }, ans: "D", exp: "'orient itself to': định hướng, thích nghi lại với nhiệm vụ mới." },
+  { id: 4, opts: { A: "hampering", B: "prohibiting", C: "deterring", D: "forbidding" }, ans: "A", exp: "'hampering our performance': cản trở, làm giảm hiệu suất." },
+  { id: 5, opts: { A: "capable", B: "adept", C: "qualified", D: "able" }, ans: "B", exp: "'adept at sth': thành thạo, giỏi trong việc gì." },
+  { id: 6, opts: { A: "mute", B: "blunt", C: "moot", D: "vague" }, ans: "C", exp: "'a moot point': một vấn đề còn đang tranh cãi, chưa ngã ngũ." },
+  { id: 7, opts: { A: "prone", B: "subject", C: "addicted", D: "possible" }, ans: "A", exp: "'be prone to (do) sth': có xu hướng dễ bị/dễ làm gì." },
+  { id: 8, opts: { A: "pause", B: "matter", C: "cause", D: "food" }, ans: "D", exp: "Thành ngữ 'food for thought': điều đáng để suy ngẫm." },
+  { id: 9, opts: { A: "give", B: "pay", C: "make", D: "earn" }, ans: "B", exp: "Collocation: 'pay dividends': mang lại lợi ích/kết quả tốt đẹp." },
+  { id: 10, opts: { A: "merchandise", B: "goods", C: "commodity", D: "ware" }, ans: "C", exp: "'a rare commodity': một thứ quý giá, hiếm có." }
+];
+
+const readingP2Ans = {
+  11: { ans: ["to"], exp: "Cấu trúc 'To do A is to do B'." },
+  12: { ans: ["with"], exp: "'live with sth': chấp nhận, sống chung với điều gì." },
+  13: { ans: ["instance", "example"], exp: "'for instance / for example': ví dụ như." },
+  14: { ans: ["expense", "cost"], exp: "'at the expense/cost of': với cái giá phải trả là, đánh đổi bằng." },
+  15: { ans: ["whereas", "while", "when", "although"], exp: "Liên từ chỉ sự đối lập: 'whereas / while / although'." },
+  16: { ans: ["out"], exp: "'leave out': bỏ sót, loại ra." },
+  17: { ans: ["but", "except"], exp: "'everything but/except': mọi thứ ngoại trừ." },
+  18: { ans: ["all"], exp: "'at all': chút nào (dùng trong câu nhấn mạnh)." },
+  19: { ans: ["what"], exp: "Mệnh đề danh từ: 'what makes a map useful' (điều làm cho bản đồ hữu ích)." },
+  20: { ans: ["no"], exp: "'no less + adj + than': không kém phần ... so với." }
+};
+
+const readingP3 = [
+  { id: 21, q: "21. Section A – Heading:", type: "select", opts: ["i", "ii", "iii", "iv", "v"], ans: "ii", exp: "Đoạn A nói về các bản thiết kế thành phố mới có trật tự (Garden Cities của Howard, tháp cao của Le Corbusier)." },
+  { id: 22, q: "22. Section B – Heading:", type: "select", opts: ["i", "ii", "iii", "iv", "v"], ans: "iv", exp: "Đoạn B nói về những ý tưởng táo bạo (Metabolists, Archigram) và sự phản kháng từ Jane Jacobs cùng người dân." },
+  { id: 23, q: "23. Section C – Heading:", type: "select", opts: ["i", "ii", "iii", "iv", "v"], ans: "i", exp: "Đoạn C nói về hai yếu tố mới thập niên 1990: sinh thái ('sustainable') và công nghệ ('wired')." },
+  { id: 24, q: "24. A forecast about where people would work proved to be the reverse of the truth.", type: "select", opts: ["A", "B", "C", "D"], ans: "D", exp: "Đoạn C (1990s): dự đoán internet làm thành phố thừa thãi vì ai cũng làm việc từ nhà trên núi, nhưng điều ngược lại đã xảy ra." },
+  { id: 25, q: "25. It was proposed that inhabitants should share in the increasing worth of land.", type: "select", opts: ["A", "B", "C", "D"], ans: "A", exp: "Đoạn A (1900s): Howard đề xuất cư dân cùng hưởng lợi từ giá trị đất tăng lên." },
+  { id: 26, q: "26. An outsider to the profession defended what planners regarded as disorder.", type: "select", opts: ["A", "B", "C", "D"], ans: "C", exp: "Đoạn B (1960s): Jane Jacobs (không được đào tạo bài bản về quy hoạch) bảo vệ những con phố lộn xộn." },
+  { id: 27, q: "27. Keeping people on foot apart from vehicles was put forward as part of a high-rise solution.", type: "select", opts: ["A", "B", "C", "D"], ans: "B", exp: "Đoạn A (1930s): Le Corbusier đề xuất nhà cao tầng và tách người đi bộ khỏi giao thông tốc độ cao." },
+  { id: 28, q: "28. A feature once considered harmful came to be seen as beneficial.", type: "select", opts: ["A", "B", "C", "D"], ans: "D", exp: "Đoạn C (1990s): 'Compactness' (mật độ nén) từng bị đổ lỗi gây bệnh tật nhưng được nhìn nhận lại là cách giảm di chuyển bằng ô tô." },
+  { id: 29, q: "29. Some designs were never seriously meant to be constructed entirely.", type: "select", opts: ["A", "B", "C", "D"], ans: "C", exp: "Đoạn B (1960s): 'Few of these schemes were ever intended to be built in full.'" },
+  { id: 30, q: "30. An experimental town revealed that the economics were more troublesome than the appearance.", type: "select", opts: ["A", "B", "C", "D"], ans: "A", exp: "Đoạn A (1900s): Letchworth (1903) có các sắp xếp tài chính khó thực hiện hơn nhiều so với những con phố rợp bóng cây." }
+];
+
+const readingP4 = [
+  { id: 31, q: "31. What is the main purpose of the passage?", opts: { A: "to argue that eyewitness evidence should be banned", B: "to explain that memory is reconstructive and why this may be so", C: "to compare the methods of two schools of psychology", D: "to suggest ways of improving one’s memory" }, ans: "B", exp: "Toàn bài giải thích trí nhớ mang tính tái tạo (reconstructive) và lý do tiến hóa của đặc tính này." },
+  { id: 32, q: "32. The comparison with restoring a fresco is used to suggest that memory", opts: { A: "fades at a steady rate.", B: "can only be repaired by experts.", C: "involves supplying what is missing.", D: "preserves images better than words." }, ans: "C", exp: "Người phục chế lấp đầy chỗ trống bằng thứ 'đáng lẽ phải ở đó' ('fills the gaps with what ought to have been there')." },
+  { id: 33, q: "33. In Bartlett’s study, participants tended to", opts: { A: "add supernatural elements to the story.", B: "forget the story entirely after a time.", C: "reproduce unfamiliar details with special care.", D: "make the story conform to what they already knew." }, ans: "D", exp: "Người tham gia biến đổi chi tiết lạ thành quen thuộc (xuồng thành thuyền, siêu nhiên thành bình thường)." },
+  { id: 34, q: "34. The word “seeped” in paragraph 3 is closest in meaning to", opts: { A: "gradually found its way", B: "violently broken", C: "been openly forced", D: "quickly drained away" }, ans: "A", exp: "'seeped into': thấm dần vào, len lỏi dần vào." },
+  { id: 35, q: "35. Which of the following is NOT stated about Loftus and Palmer’s study?", opts: { A: "The wording of a question affected speed estimates.", B: "Participants were warned that the question might mislead them.", C: "Some participants reported something that was absent from the film.", D: "There was a delay before the question about glass." }, ans: "B", exp: "Bài đọc KHÔNG hề nhắc đến việc người tham gia được cảnh báo trước." },
+  { id: 36, q: "36. What does the writer say about a witness’s confidence?", opts: { A: "It is never related to accuracy.", B: "It increases accuracy when questioning is repeated.", C: "Its value depends on when and how it is measured.", D: "It is usually lower in court than at first." }, ans: "C", exp: "Sự tự tin lúc nhận diện lần đầu đúng cách thì có giá trị, nhưng nhiều tháng sau khi bị hỏi đi hỏi lại thì kém tin cậy hơn." },
+  { id: 37, q: "37. The phrase “the former” in paragraph 3 refers to", opts: { A: "the students who were asked using “smashed”", B: "the students who were asked using “hit”", C: "the films of the accidents", D: "the researchers" }, ans: "A", exp: "'the former' chỉ nhóm nhắc đến trước đó: những sinh viên được hỏi với từ 'smashed'." },
+  { id: 38, q: "38. According to paragraph 5, the flexibility of memory is useful because it", opts: { A: "saves the brain from storing anything.", B: "helps us to plan for possible future events.", C: "allows painful events to be erased.", D: "makes our accounts more entertaining." }, ans: "B", exp: "Nó cho phép chúng ta diễn tập và chuẩn bị cho những sự kiện chưa xảy ra." },
+  { id: 39, q: "39. It can be inferred that in a disagreement over a past conversation, the writer would advise people to", opts: { A: "trust whoever is more certain.", B: "assume that someone is being dishonest.", C: "avoid discussing the past altogether.", D: "allow that their own version may be mistaken." }, ans: "D", exp: "Tác giả rút ra bài học về sự khiêm tốn ('humility'), thừa nhận ký ức của chính mình cũng có thể bị chỉnh sửa vô thức." },
+  { id: 40, q: "40. Which of the following best describes the writer’s overall attitude to memory?", opts: { A: "dismissive", B: "nostalgic", C: "measured", D: "alarmed" }, ans: "C", exp: "Tác giả có thái độ khách quan, chừng mực ('measured'): nêu hạn chế nhưng khẳng định trí nhớ vẫn phục vụ tốt cho đại thể cuộc sống." }
+];
+
+const writingP1 = [
+  { id: 1, prompt: "1. As soon as the minister began to speak, protesters interrupted him.<br>→ No sooner ", ans: ["had the minister begun to speak than protesters interrupted him", "had the minister begun speaking than protesters interrupted him"], model: "No sooner had the minister begun to speak than protesters interrupted him." },
+  { id: 2, prompt: "2. The discovery was so significant that textbooks had to be rewritten.<br>→ So ", ans: ["significant was the discovery that textbooks had to be rewritten"], model: "So significant was the discovery that textbooks had to be rewritten." },
+  { id: 3, prompt: "3. Although her resources were limited, she managed to set up a village library.<br>→ Limited ", ans: ["as her resources were, she managed to set up a village library", "though her resources were, she managed to set up a village library"], model: "Limited as / though her resources were, she managed to set up a village library." },
+  { id: 4, prompt: "4. You should on no account disclose your password to anyone.<br>→ Under ", ans: ["no circumstances should you disclose your password to anyone"], model: "Under no circumstances should you disclose your password to anyone." },
+  { id: 5, prompt: "5. He lost the debate because he had failed to prepare.<br>→ Had ", ans: ["he prepared, he would not have lost the debate", "he prepared properly, he would not have lost the debate", "he prepared, he wouldn't have lost the debate"], model: "Had he prepared (properly), he would not have lost the debate." }
+];
+
+const writingP2 = [
+  { id: 6, prompt: "6. I only understood how serious the problem was when I saw the figures. (HOME)<br>→ It was only when I saw the figures that the seriousness of the problem ______.", ans: ["came home to me"], model: "came home to me" },
+  { id: 7, prompt: "7. She is very unlikely to change her mind. (PROSPECT)<br>→ There is ______ her mind.", ans: ["little prospect of her changing", "no prospect of her changing"], model: "little / no prospect of her changing" },
+  { id: 8, prompt: "8. The manager rejected my proposal without even considering it. (HAND)<br>→ The manager rejected my proposal ______.", ans: ["out of hand"], model: "out of hand" },
+  { id: 9, prompt: "9. People think that the thieves got in through the roof. (HAVE)<br>→ The thieves ______ in through the roof.", ans: ["are thought to have got", "are thought to have gotten"], model: "are thought to have got" },
+  { id: 10, prompt: "10. We only succeeded because we refused to give up. (FOR)<br>→ But ______, we would not have succeeded.", ans: ["for our refusal to give up"], model: "for our refusal to give up" }
+];
+
+// ================= RENDER CÂU HỎI =================
+function renderExam() {
+  // Listening P1
+  const lp1 = document.getElementById("listening-p1");
+  lp1.innerHTML = listenP1.map(item => `
+    <div class="q-item" id="box-lp1-${item.id}">
+      <div><strong>${item.q}</strong></div>
+      <div class="options">
+        <label><input type="radio" name="lp1_${item.id}" value="T"> True (T)</label>
+        <label><input type="radio" name="lp1_${item.id}" value="F"> False (F)</label>
+      </div>
+      <div class="explain" id="exp-lp1-${item.id}"><strong>Đáp án: ${item.ans}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Listening P2
+  const lp2 = document.getElementById("listening-p2");
+  lp2.innerHTML = listenP2.map(item => `
+    <div class="q-item" id="box-lp2-${item.id}">
+      ${item.pre} <input type="text" class="inline-input" id="lp2_${item.id}" placeholder="Câu ${item.id}"> ${item.post}
+      <div class="explain" id="exp-lp2-${item.id}"><strong>Đáp án: ${item.ans[0]}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Listening P3
+  const lp3 = document.getElementById("listening-p3");
+  lp3.innerHTML = listenP3.map(item => `
+    <div class="q-item" id="box-lp3-${item.id}">
+      <div><strong>${item.q}</strong></div>
+      <div class="options">
+        ${Object.entries(item.opts).map(([k, v]) => `<label><input type="radio" name="lp3_${item.id}" value="${k}"> ${k}. ${v}</label>`).join("")}
+      </div>
+      <div class="explain" id="exp-lp3-${item.id}"><strong>Đáp án: ${item.ans}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Grammar P1
+  const gp1 = document.getElementById("grammar-p1");
+  gp1.innerHTML = grammarP1.map(item => `
+    <div class="q-item" id="box-gp1-${item.id}">
+      <div><strong>${item.q}</strong></div>
+      <div class="options">
+        ${Object.entries(item.opts).map(([k, v]) => `<label><input type="radio" name="gp1_${item.id}" value="${k}"> ${k}. ${v}</label>`).join("")}
+      </div>
+      <div class="explain" id="exp-gp1-${item.id}"><strong>Đáp án: ${item.ans}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Grammar P3
+  const gp3 = document.getElementById("grammar-p3");
+  gp3.innerHTML = grammarP3.map(item => `
+    <div class="q-item" id="box-gp3-${item.id}">
+      ${item.pre} <input type="text" class="inline-input" id="gp3_${item.id}" placeholder="Câu ${item.id}"> ${item.post}
+      <div class="explain" id="exp-gp3-${item.id}"><strong>Đáp án: ${item.ans[0]}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Reading P1
+  const rp1 = document.getElementById("reading-p1");
+  rp1.innerHTML = readingP1.map(item => `
+    <div class="q-item" id="box-rp1-${item.id}">
+      <div class="options" style="margin-top:0;">
+        <strong>(${item.id})</strong>
+        ${Object.entries(item.opts).map(([k, v]) => `<label><input type="radio" name="rp1_${item.id}" value="${k}"> ${k}. ${v}</label>`).join("")}
+      </div>
+      <div class="explain" id="exp-rp1-${item.id}"><strong>Đáp án: ${item.ans}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Reading P3
+  const rp3 = document.getElementById("reading-p3");
+  rp3.innerHTML = readingP3.map(item => `
+    <div class="q-item" id="box-rp3-${item.id}">
+      <strong>${item.q}</strong>
+      <select id="rp3_${item.id}" style="width:auto;display:inline-block;margin-left:8px;padding:4px 10px;">
+        <option value="">-- Chọn --</option>
+        ${item.opts.map(o => `<option value="${o}">${o}</option>`).join("")}
+      </select>
+      <div class="explain" id="exp-rp3-${item.id}"><strong>Đáp án: ${item.ans}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Reading P4
+  const rp4 = document.getElementById("reading-p4");
+  rp4.innerHTML = readingP4.map(item => `
+    <div class="q-item" id="box-rp4-${item.id}">
+      <div><strong>${item.q}</strong></div>
+      <div class="options" style="flex-direction:column;gap:4px;">
+        ${Object.entries(item.opts).map(([k, v]) => `<label><input type="radio" name="rp4_${item.id}" value="${k}"> ${k}. ${v}</label>`).join("")}
+      </div>
+      <div class="explain" id="exp-rp4-${item.id}"><strong>Đáp án: ${item.ans}.</strong> ${item.exp}</div>
+    </div>
+  `).join("");
+
+  // Writing P1
+  const wp1 = document.getElementById("writing-p1");
+  wp1.innerHTML = writingP1.map(item => `
+    <div class="q-item" id="box-wp1-${item.id}">
+      <div style="margin-bottom:6px;">${item.prompt}</div>
+      <input type="text" id="wp1_${item.id}" placeholder="Nhập phần viết tiếp theo...">
+      <div class="explain" id="exp-wp1-${item.id}"><strong>Đáp án gợi ý:</strong> ${item.model}</div>
+    </div>
+  `).join("");
+
+  // Writing P2
+  const wp2 = document.getElementById("writing-p2");
+  wp2.innerHTML = writingP2.map(item => `
+    <div class="q-item" id="box-wp2-${item.id}">
+      <div style="margin-bottom:6px;">${item.prompt}</div>
+      <input type="text" id="wp2_${item.id}" placeholder="Nhập cụm từ (3–6 từ)...">
+      <div class="explain" id="exp-wp2-${item.id}"><strong>Đáp án:</strong> ${item.model}</div>
+    </div>
+  `).join("");
+}
+
+// ================= ĐỒNG HỒ & BẮT ĐẦU =================
+let totalSeconds = 150 * 60;
+let remainingSeconds = totalSeconds;
+let timerInterval = null;
+let submitted = false;
+
+function startExam() {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    alert("Vui lòng nhập đầy đủ Họ tên và Lớp / Trường trước khi bắt đầu!");
+    return;
+  }
+  document.getElementById("startCard").classList.add("hidden");
+  document.getElementById("examForm").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    const mins = Math.floor(remainingSeconds / 60);
+    const secs = remainingSeconds % 60;
+    const el = document.getElementById("timer");
+    el.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    if (remainingSeconds <= 300) el.classList.add("warning");
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      alert("Hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.");
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function normalize(str) {
+  return (str || "").toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[.,;!?]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function updateWordCount() {
+  const text = document.getElementById("essayInput").value.trim();
+  const count = text ? text.split(/\s+/).length : 0;
+  document.getElementById("wordCount").textContent = count;
+}
+
+// ================= CHẤM ĐIỂM TỰ ĐỘNG =================
+function gradeEssay(text) {
+  const clean = text.trim();
+  if (!clean) return { score: 0, words: 0, note: "Chưa viết bài luận." };
+  const words = clean.split(/\s+/).length;
+  const paragraphs = clean.split(/\n+/).filter(p => p.trim().length > 20).length;
+  const connectors = ["however", "moreover", "furthermore", "in addition", "on the one hand", "on the other hand", "for example", "for instance", "consequently", "therefore", "in conclusion", "to sum up", "although", "whereas", "while", "nevertheless"];
+  const lower = clean.toLowerCase();
+  const connHits = connectors.filter(c => lower.includes(c)).length;
+
+  let content = 0;
+  if (words >= 240 && words <= 340) content = 0.6;
+  else if (words >= 180) content = 0.45;
+  else if (words >= 100) content = 0.3;
+  else content = 0.15;
+
+  let org = paragraphs >= 3 ? 0.4 : (paragraphs === 2 ? 0.25 : 0.15);
+  let vocab = Math.min(0.5, 0.2 + connHits * 0.06);
+  let grammar = words >= 180 ? 0.45 : 0.25;
+
+  const total = Math.round((content + org + vocab + grammar) * 100) / 100;
+  return {
+    score: Math.min(2.0, total),
+    words,
+    note: `Ước lượng tự động: ${words} từ | ${paragraphs} đoạn văn | ${connHits} từ nối học thuật (Nội dung: ${content}, Bố cục: ${org}, Từ vựng: ${vocab.toFixed(2)}, Ngữ pháp: ${grammar}). Giáo viên sẽ rà soát lại bài viết trong Google Sheets.`
+  };
+}
+
+function submitExam(auto = false) {
+  if (submitted) return;
+  if (!auto && !confirm("Bạn chắc chắn muốn nộp bài? Sau khi nộp sẽ không thể sửa lại.")) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  document.getElementById("submitBtn").disabled = true;
+
+  let sListen = 0, sGrammar = 0, sReading = 0, sWrite12 = 0;
+
+  // Listening P1 (0.2 each)
+  listenP1.forEach(item => {
+    const val = document.querySelector(`input[name="lp1_${item.id}"]:checked`)?.value || "";
+    const ok = val === item.ans;
+    if (ok) sListen += 0.2;
+    document.getElementById(`box-lp1-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-lp1-${item.id}`).classList.add("show");
+  });
+
+  // Listening P2 (0.2 each)
+  listenP2.forEach(item => {
+    const val = normalize(document.getElementById(`lp2_${item.id}`).value);
+    const ok = item.ans.map(normalize).includes(val);
+    if (ok) sListen += 0.2;
+    document.getElementById(`box-lp2-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-lp2-${item.id}`).classList.add("show");
+  });
+
+  // Listening P3 (0.2 each)
+  listenP3.forEach(item => {
+    const val = document.querySelector(`input[name="lp3_${item.id}"]:checked`)?.value || "";
+    const ok = val === item.ans;
+    if (ok) sListen += 0.2;
+    document.getElementById(`box-lp3-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-lp3-${item.id}`).classList.add("show");
+  });
+
+  // Grammar P1 (0.2 each)
+  grammarP1.forEach(item => {
+    const val = document.querySelector(`input[name="gp1_${item.id}"]:checked`)?.value || "";
+    const ok = val === item.ans;
+    if (ok) sGrammar += 0.2;
+    document.getElementById(`box-gp1-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-gp1-${item.id}`).classList.add("show");
+  });
+
+  // Grammar P2 (0.2 each)
+  let gp2Html = "";
+  Object.entries(grammarP2Ans).forEach(([id, info]) => {
+    const val = normalize(document.getElementById(`g${id}`).value);
+    const ok = info.ans.includes(val);
+    if (ok) sGrammar += 0.2;
+    document.getElementById(`g${id}`).style.borderColor = ok ? "#16a34a" : "#dc2626";
+    document.getElementById(`g${id}`).style.background = ok ? "#dcfce7" : "#fee2e2";
+    gp2Html += `<div class="explain show"><strong>Câu ${id}:</strong> ${ok ? "✅ Đúng" : "❌ Sai"} — Đáp án: <strong>${info.ans[0]}</strong>. ${info.exp}</div>`;
+  });
+  document.getElementById("grammar-p2-feedback").innerHTML = gp2Html;
+
+  // Grammar P3 (0.2 each)
+  grammarP3.forEach(item => {
+    const val = normalize(document.getElementById(`gp3_${item.id}`).value);
+    const ok = item.ans.map(normalize).includes(val);
+    if (ok) sGrammar += 0.2;
+    document.getElementById(`box-gp3-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-gp3-${item.id}`).classList.add("show");
+  });
+
+  // Reading P1 (0.15 each)
+  readingP1.forEach(item => {
+    const val = document.querySelector(`input[name="rp1_${item.id}"]:checked`)?.value || "";
+    const ok = val === item.ans;
+    if (ok) sReading += 0.15;
+    document.getElementById(`box-rp1-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-rp1-${item.id}`).classList.add("show");
+  });
+
+  // Reading P2 (0.15 each)
+  let rp2Html = "";
+  Object.entries(readingP2Ans).forEach(([id, info]) => {
+    const val = normalize(document.getElementById(`r${id}`).value);
+    const ok = info.ans.includes(val);
+    if (ok) sReading += 0.15;
+    document.getElementById(`r${id}`).style.borderColor = ok ? "#16a34a" : "#dc2626";
+    document.getElementById(`r${id}`).style.background = ok ? "#dcfce7" : "#fee2e2";
+    rp2Html += `<div class="explain show"><strong>Câu ${id}:</strong> ${ok ? "✅ Đúng" : "❌ Sai"} — Đáp án: <strong>${info.ans.join(" / ")}</strong>. ${info.exp}</div>`;
+  });
+  document.getElementById("reading-p2-feedback").innerHTML = rp2Html;
+
+  // Reading P3 (0.15 each)
+  readingP3.forEach(item => {
+    const val = document.getElementById(`rp3_${item.id}`).value;
+    const ok = val === item.ans;
+    if (ok) sReading += 0.15;
+    document.getElementById(`box-rp3-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-rp3-${item.id}`).classList.add("show");
+  });
+
+  // Reading P4 (0.15 each)
+  readingP4.forEach(item => {
+    const val = document.querySelector(`input[name="rp4_${item.id}"]:checked`)?.value || "";
+    const ok = val === item.ans;
+    if (ok) sReading += 0.15;
+    document.getElementById(`box-rp4-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-rp4-${item.id}`).classList.add("show");
+  });
+
+  // Writing P1 (0.2 each)
+  writingP1.forEach(item => {
+    const val = normalize(document.getElementById(`wp1_${item.id}`).value);
+    const ok = item.ans.map(normalize).includes(val);
+    if (ok) sWrite12 += 0.2;
+    document.getElementById(`box-wp1-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-wp1-${item.id}`).classList.add("show");
+  });
+
+  // Writing P2 (0.2 each)
+  writingP2.forEach(item => {
+    const val = normalize(document.getElementById(`wp2_${item.id}`).value);
+    const ok = item.ans.map(normalize).includes(val);
+    if (ok) sWrite12 += 0.2;
+    document.getElementById(`box-wp2-${item.id}`).classList.add(ok ? "correct-box" : "wrong-box");
+    document.getElementById(`exp-wp2-${item.id}`).classList.add("show");
+  });
+
+  // Writing P3 (Essay)
+  const essayText = document.getElementById("essayInput").value;
+  const essayRes = gradeEssay(essayText);
+  document.getElementById("essayExplain").classList.add("show");
+
+  // Tổng hợp
+  sListen = Math.round(sListen * 100) / 100;
+  sGrammar = Math.round(sGrammar * 100) / 100;
+  sReading = Math.round(sReading * 100) / 100;
+  sWrite12 = Math.round(sWrite12 * 100) / 100;
+  const sTotal = Math.round((sListen + sGrammar + sReading + sWrite12 + essayRes.score) * 100) / 100;
+
+  const spentSec = totalSeconds - remainingSeconds;
+  const timeSpent = `${Math.floor(spentSec / 60)} phút ${spentSec % 60} giây`;
+  const name = document.getElementById("studentName").value.trim();
+  const className = document.getElementById("studentClass").value.trim();
+
+  document.getElementById("studentInfoDisplay").textContent = `Học sinh: ${name} — Lớp/Trường: ${className} — Thời gian làm bài: ${timeSpent}`;
+  document.getElementById("sListen").textContent = sListen.toFixed(2);
+  document.getElementById("sGrammar").textContent = sGrammar.toFixed(2);
+  document.getElementById("sReading").textContent = sReading.toFixed(2);
+  document.getElementById("sWrite12").textContent = sWrite12.toFixed(2);
+  document.getElementById("sEssay").textContent = essayRes.score.toFixed(2);
+  document.getElementById("sTotal").textContent = sTotal.toFixed(2);
+  document.getElementById("essayFeedback").textContent = essayRes.note;
+  document.getElementById("scoreSummary").classList.add("show");
+
+  // Gửi điểm lên Google Sheets
+  const statusEl = document.getElementById("sheetStatus");
+  if (!GOOGLE_SCRIPT_URL) {
+    statusEl.style.color = "#b45309";
+    statusEl.textContent = "Chưa cấu hình GOOGLE_SCRIPT_URL nên điểm chưa được gửi về Google Sheets.";
+  } else {
+    statusEl.style.color = "#1e40af";
+    statusEl.textContent = "Đang gửi điểm về Google Sheets...";
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        className,
+        timeSpent,
+        listening: sListen,
+        grammar: sGrammar,
+        reading: sReading,
+        writing12: sWrite12,
+        essayScore: essayRes.score,
+        totalScore: sTotal,
+        essayWords: essayRes.words,
+        essayText
+      })
+    }).then(() => {
+      statusEl.style.color = "#15803d";
+      statusEl.textContent = "✅ Đã gửi kết quả thành công về Google Sheets của giáo viên!";
+    }).catch(() => {
+      statusEl.style.color = "#b91c1c";
+      statusEl.textContent = "❌ Không thể gửi điểm về Google Sheets. Vui lòng chụp màn hình kết quả gửi giáo viên.";
+    });
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderExam();
+</script>
+</body>
+</html>
